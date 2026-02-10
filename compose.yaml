@@ -1,0 +1,27 @@
+services:
+  app:
+    container_name: bun-litestream-app
+    build:
+      context: .
+      args:
+        PORT: ${PORT}
+        DATABASE_PATH: ${DATABASE_PATH}
+      target: production
+    restart: unless-stopped
+    env_file:
+      - .env
+    volumes:
+      - sqlite-data:/data
+    ports:
+      - "${PORT}:${PORT}"
+    networks:
+      - app-network
+
+volumes:
+  sqlite-data:
+
+
+networks:
+  app-network:
+    driver: bridge
+    external: false
