@@ -1,8 +1,9 @@
-import { building } from "$app/environment";
-import type { ServerInit } from "@sveltejs/kit";
+import type { ServerInit } from "@sveltejs/kit/hooks";
+import { building } from "$app/env";
+import { runMigrations } from "#lib/server/migrate.js";
 
 export const init: ServerInit = async () => {
-    if (!building) {
-        await import("$lib/server/migrate");
-    }
+	if (!building) {
+		runMigrations();
+	}
 };

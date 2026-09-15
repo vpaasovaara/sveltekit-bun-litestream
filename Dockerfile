@@ -1,16 +1,10 @@
-# -------------------------
-# Vaihe 1: Perusta
-# -------------------------
-FROM oven/bun:1.3.8-alpine AS base
+FROM oven/bun:1.4.0-alpine AS base
 
 WORKDIR /app
 
 COPY package.json bun.lock ./
 RUN bun install --frozen-lockfile
 
-# -------------------------
-# Vaihe 2: Kokoaja
-# -------------------------
 FROM base AS builder
 
 COPY svelte.config.js vite.config.ts tsconfig.json ./
@@ -27,20 +21,14 @@ ENV NODE_ENV=preview \
 
 RUN mkdir -p /data && bun run -b build
 
-# -------------------------
-# Vaihe 3: Tuotantoriippuvuudet
-# -------------------------
-FROM oven/bun:1.3.8-alpine AS prod-deps
+FROM oven/bun:1.4.0-alpine AS prod-deps
 
 WORKDIR /app
 
 COPY package.json bun.lock ./
 RUN bun install --production --frozen-lockfile --no-cache
 
-# -------------------------
-# Vaihe 4: Lopullinen tuotantokuva
-# -------------------------
-FROM oven/bun:1.3.8-alpine AS production
+FROM oven/bun:1.4.0-alpine AS production
 
 WORKDIR /app
 

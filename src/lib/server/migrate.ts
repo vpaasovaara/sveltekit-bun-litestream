@@ -1,4 +1,6 @@
 import { migrate } from "drizzle-orm/bun-sqlite/migrator";
-import { db } from "./db";
+import { db } from "./db.js";
 
-migrate(db, { migrationsFolder: "./drizzle" });
+export function runMigrations() {
+	migrate(db, { migrationsFolder: "./drizzle" });
+}

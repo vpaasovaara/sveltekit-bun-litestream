@@ -1,7 +1,7 @@
 import { drizzle } from "drizzle-orm/bun-sqlite";
 import { Database } from "bun:sqlite";
 import { sql } from "drizzle-orm";
-import { DATABASE_PATH, NODE_ENV } from "$env/static/private";
+import { DATABASE_PATH, NODE_ENV } from "$app/env/private";
 
 const dbPath = NODE_ENV === "development" ? "sqlite.db" : DATABASE_PATH;
 const sqlite = new Database(dbPath);

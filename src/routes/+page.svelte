@@ -1,26 +1,24 @@
 <script lang="ts">
-	import { invalidateAll } from "$app/navigation";
-	import {
-		addmovieRemote,
-		deleteMovieRemote,
-		getmoviesRemote,
-	} from "./remote/movies.remote";
+import CodeBlock from "#lib/components/code-block.svelte";
+import { Button } from "#lib/components/ui/button/index.js";
+import { Input } from "#lib/components/ui/input/index.js";
+import {
+	addmovieRemote,
+	deleteMovieRemote,
+	getmoviesRemote,
+} from "./remote/movies.remote";
+import pageSource from "./+page.svelte?raw";
 </script>
 
 <div class="h-screen w-full flex flex-col items-center justify-center">
 	<div
 		class="flex flex-col justify-start items-center h-full p-6 rounded-md my-20 max-lg: bg-gray-100"
 	>
-		<section class="flex flex-col items-center">
-			<h1 class="text-2xl font-bold mb-4">
-				Esimerkki Litestreamin käytöstä Bun SQLite ajurin kanssa
-			</h1>
-		</section>
 		<form
-			{...addmovieRemote.enhance(async ({ submit, form }) => {
+			{...addmovieRemote.enhance(async ({ submit, element }) => {
 				try {
 					await submit();
-					form.reset();
+					element.reset();
 				} catch (error) {
 					console.log("Virhe lomakkeen lähetyksessä:", error);
 				}
@@ -31,26 +29,22 @@
 				<label for="title" class="font-semibold text-sm"
 					>Elokuvan nimi</label
 				>
-				<input
+				<Input
 					{...addmovieRemote.fields.title.as("text")}
 					id="title"
-					class="bg-white p-1"
 				/>
 			</div>
 			<div class="flex flex-col">
 				<label for="releaseYear" class="font-semibold text-sm"
 					>Elokuvan vuosi</label
 				>
-				<input
+				<Input
 					{...addmovieRemote.fields.releaseYear.as("number")}
 					id="releaseYear"
-					class="bg-white p-1"
 				/>
 			</div>
 			<div>
-				<button type="submit" class="bg-blue-500 text-white p-2 rounded"
-					>Lisää elokuva</button
-				>
+				<Button type="submit">Lisää elokuva</Button>
 			</div>
 		</form>
 		<ul class="w-full space-y-2">
@@ -66,8 +60,9 @@
 						class="bg-white w-full p-1.5 flex flex-col border border-gray-300 rounded-md"
 					>
 						<div class="w-full flex flex-row justify-end">
-							<button
-								class="text-red-500 bg-gray-200 p-1 rounded-md"
+							<Button
+								variant="destructive"
+								size="sm"
 								onclick={async () => {
 									try {
 										const res = await deleteMovieRemote({
@@ -75,7 +70,7 @@
 										});
 
 										if (res.success) {
-											await invalidateAll();
+											await getmoviesRemote().refresh();
 										}
 									} catch (error) {
 										console.log(
@@ -83,7 +78,7 @@
 											error,
 										);
 									}
-								}}>poista</button
+								}}>poista</Button
 							>
 						</div>
 						<div class="w-full flex flex-row justify-between">
@@ -99,4 +94,5 @@
 			</svelte:boundary>
 		</ul>
 	</div>
+	<CodeBlock code={pageSource} language="svelte" />
 </div>
